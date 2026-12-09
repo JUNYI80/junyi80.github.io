@@ -154,11 +154,14 @@ img, video, canvas, svg { display: block; }
 .clip.is-on { opacity: 1; animation: drift 9s linear forwards; }
 @keyframes drift { from { transform: scale(1.05); } to { transform: scale(1.13); } }
 /* looping WebP stand-ins, used when the browser refuses to autoplay video (main.js · useLoops):
-   each <img class="… vloop"> sits right after its <video> and takes over its styling */
+   each <img class="… vloop"> sits right after its <video> and takes over its styling.
+   After the first tap the videos come back underneath; each image is removed once its
+   video is playing (main.js · leaveLoops) */
 .vloop { background: #000 50% 50% / cover no-repeat; pointer-events: none; }
 .field__video.vloop { background-position: var(--pos, 50% 50%); }
 .loops video[data-id] { visibility: hidden; }
-.clip.is-on + .vloop { opacity: 1; animation: drift 9s linear forwards; }.hero__shade {
+.clip.is-on + .vloop { opacity: 1; animation: drift 9s linear forwards; }
+.hero__shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.05) 30%, rgba(0,0,0,.7) 100%),

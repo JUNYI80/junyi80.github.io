@@ -73,6 +73,8 @@ Panel clips were re-encoded (H.264, no audio, faststart) to keep each under ~4 M
 
 Normal phone browsers autoplay muted video. Some refuse (iPhone Low Power Mode, some in-app browsers) and would only play after a tap, in a player with a pause button. The site then swaps every video for a looping animated WebP of the same clip, `assets/loop/{id}.webp` (`useLoops` in `js/main.js`): images need no permission and show no controls. It switches when `play()` is refused, or when the first hero clip is still stopped after 4 s. The loops are downloaded only in that case.
 
+The first tap anywhere (the same tap that turns sound on) brings the real videos back (`leaveLoops`). A tap is the permission these browsers want, but it only counts for videos asked to play during it, so the tap asks every video once; the one on screen gets its file and keeps playing, and the others load as they come into view, as usual. Each loop image stays on top until its video is playing, so there is no black gap. A touch that scrolled is not a tap and is ignored. If video is still refused, the loops stay and the next tap tries again; if it is refused again after coming back, the loops stay for the rest of the visit.
+
 Every video also has a poster, `assets/poster/{id}.jpg` (its first frame), shown until the video or loop arrives. When adding a clip, make both:
 
 ```

@@ -77,17 +77,25 @@
   /* Muted videos autoplay in normal phone browsers. Some refuse anyway (iPhone Low Power
      Mode, some in-app browsers) and would only play after a tap, in a player with a pause
      button. Then every video is swapped for a short looping animated WebP of the same clip
-     (assets/loop/{id}.webp): images need no permission and no tap, and show no controls. */
+     (assets/loop/{id}.webp): images need no permission and no tap, and show no controls.
+     The first tap anywhere swaps the real videos back in (leaveLoops below). */
   let loops = false;
+  const afterLoops = []; // what each section restarts when the real videos come back (leaveLoops)
+  // leftOnce/gaveUp: if video is refused again after a tap had brought it back, keep the
+  // loops for the rest of the visit rather than flicker between the two on every tap
+  let leaving = false, leftOnce = false, gaveUp = false;
   function useLoops() {
     if (loops) return;
     loops = true;
+    if (leftOnce) gaveUp = true;
     document.documentElement.classList.add('loops');
     let first = null;
     const later = []; // hero clips not on screen yet: fetched after the visible one
     $$('video[data-id]').forEach(v => {
       v.pause(); v.removeAttribute('src'); v.load(); // stop downloading the mp4
+      if (v._loop) return; // its image is still up from before
       const img = new Image();
+      v._loop = img;
       img.className = v.className.replace(/\bis-on\b/, '').trim() + ' vloop';
       img.alt = '';
       if (v.poster) img.style.backgroundImage = `url("${v.poster}")`; // shown until the loop arrives
@@ -108,10 +116,76 @@
     if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError') useLoops(); });
   };
   const loadVideo = v => { if (!loops && !v.getAttribute('src') && v.dataset.id) { v.src = srcFor(v); v.preload = 'auto'; } };
+
+  /* The first tap brings the real videos back. A tap is the permission these browsers ask
+     for, but it only counts for videos asked to play during the tap: so every video is asked
+     (and paused again) inside it, and the one on screen gets its file and keeps playing. If
+     that is allowed, the others follow from their sections (afterLoops). Each loop image
+     stays on top until its video is actually playing, so the swap shows no gap. If video is
+     still refused, the loops stay and the next tap tries again. */
+  const shown = v => {
+    const r = v.getBoundingClientRect();
+    return r.width > 0 && Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) > 60 &&
+      (!v.classList.contains('clip') || v.classList.contains('is-on'));
+  };
+  const dropLoop = v => {
+    const img = v._loop;
+    if (!img || v._dropArmed) return;
+    v._dropArmed = true;
+    const go = () => { v._dropArmed = false; if (!loops && v._loop === img) { img.remove(); v._loop = null; } };
+    const onPlaying = () => {
+      v.removeEventListener('playing', onPlaying);
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); // first frame is on screen
+      else setTimeout(go, 150);
+    };
+    if (!v.paused && v.readyState >= 2) onPlaying(); else v.addEventListener('playing', onPlaying);
+  };
+  // a touch that moved (a scroll) is no permission: skip it rather than start a download for nothing
+  let touch0 = null, touchMoved = false;
+  addEventListener('touchstart', e => { const t = e.touches[0]; touch0 = t && [t.clientX, t.clientY]; touchMoved = false; }, { passive: true, capture: true });
+  addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    if (t && touch0 && Math.hypot(t.clientX - touch0[0], t.clientY - touch0[1]) > 10) touchMoved = true;
+  }, { passive: true, capture: true });
+  function leaveLoops(e) {
+    if (!loops || gaveUp || (e && e.type === 'touchend' && touchMoved)) return;
+    const vids = $$('video[data-id]');
+    if (!vids.length) return;
+    const test = leaving ? null : vids.find(shown) || vids[0];
+    vids.forEach(v => {
+      if (v === test || (leaving && v._testing)) return;
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+      v.pause();
+    });
+    if (!test) return;
+    test.src = srcFor(test); test.preload = 'auto';
+    const p = test.play();
+    if (!p || !p.then) { test.pause(); test.removeAttribute('src'); test.load(); return; }
+    leaving = true; test._testing = true;
+    const done = ok => {
+      leaving = false; test._testing = false;
+      if (!loops) return;
+      if (!ok) { test.pause(); test.removeAttribute('src'); test.load(); return; }
+      loops = false; leftOnce = true;
+      document.documentElement.classList.remove('loops');
+      if (!shown(test)) test.pause();
+      vids.forEach(dropLoop);
+      afterLoops.forEach(f => f());
+    };
+    // AbortError: interrupted (a hero cut paused it) after the permission check had passed
+    p.then(() => done(true), e => done(!!e && e.name === 'AbortError'));
+  }
+  ['touchend', 'click', 'keydown'].forEach(t => addEventListener(t, leaveLoops, true));
+
   /* play a video only while it is on screen */
-  const playInView = (v, margin = '150px') => new IntersectionObserver(es => {
-    if (es[0].isIntersecting) { loadVideo(v); safePlay(v); } else v.pause();
-  }, { rootMargin: margin }).observe(v);
+  const playInView = (v, margin = '150px') => {
+    let on = false;
+    new IntersectionObserver(es => {
+      on = es[0].isIntersecting;
+      if (on) { loadVideo(v); safePlay(v); } else v.pause();
+    }, { rootMargin: margin }).observe(v);
+    afterLoops.push(() => { if (on) { loadVideo(v); safePlay(v); } });
+  };
   // the frame changed shape after loading (phone turned sideways, preview panel resized):
   // switch loaded clips to the matching file
   const reSource = () => $$('video[data-id]').forEach(v => {
@@ -354,6 +428,16 @@
       if (heroVisible) safePlay(c); else c.pause();
     }, { threshold: 0.15 }).observe(hero);
 
+    // a tap brought the real videos back (leaveLoops): play the clip on screen, fetch the rest
+    afterLoops.push(() => {
+      const c = clips[ci];
+      loadVideo(c);
+      if (heroVisible && !document.hidden) safePlay(c);
+      clips.forEach((x, i) => {
+        if (x !== c) setTimeout(() => { if (!loops && !x.getAttribute('src')) { loadVideo(x); x.load(); } }, 300 + i * 450);
+      });
+    });
+
     heroIntro = () => {
       if (!hasGSAP || reduce) { startMontage(); return; }
       G.set(['.hero__content .eyebrow', '.hero__sub', '.hero__scroll', '.hud'], { opacity: 0 });
@@ -453,14 +537,17 @@
     document.addEventListener('visibilitychange', schedule);
 
     // videos play while the strip is on screen; leaving the strip closes it
+    let stripOn = false;
     new IntersectionObserver(es => {
       const e = es[0];
       inView = e.intersectionRatio >= 0.3;
-      if (e.isIntersecting) vids.forEach(v => { loadVideo(v); safePlay(v); });
+      stripOn = e.isIntersecting;
+      if (stripOn) vids.forEach(v => { loadVideo(v); safePlay(v); });
       else vids.forEach(v => v.pause());
       if (e.intersectionRatio < 0.12 && active >= 0) close(false);
       schedule();
     }, { threshold: [0, 0.12, 0.3, 0.6] }).observe(fieldsEl);
+    afterLoops.push(() => { if (stripOn) vids.forEach(v => { loadVideo(v); safePlay(v); }); });
   }
 
   /* ---------- background videos on sub-pages ---------- */
