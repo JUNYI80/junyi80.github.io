@@ -84,7 +84,17 @@ ffmpeg -t 4 -i assets/video/ID-360.mp4 -vf fps=20,scale=640:-2 -an -c:v libwebp_
 
 ## Deploy
 
-Any static host works (GitHub Pages, Netlify, Cloudflare Pages). For GitHub Pages: push this folder to a repo, Settings → Pages → deploy from branch.
+Live at **https://junyi80.github.io** (GitHub Pages, public). Source: the `main` branch of `JUNYI80/junyi80.github.io`; this folder is that repository. A repository named `<account>.github.io` is published at that address automatically, from the root of its default branch. `.nojekyll` makes GitHub serve the files as they are.
+
+To update the site, commit and push; it goes live within a minute or two:
+
+```
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+Any other static host also works (Netlify, Cloudflare Pages). A custom domain can be added later under the repository's Settings → Pages.
 
 ## Accessibility / fallbacks
 
