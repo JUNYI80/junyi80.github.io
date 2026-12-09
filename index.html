@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junyi Zhao — Ions in Motion</title>
+<meta name="claude:search" content="A dark, cinematic personal academic homepage for an Oxford electrochemistry researcher. A black-and-white video montage opens the page, followed by four expandable research panels (eVTOL batteries, electrolyte transport, autonomous characterisation, neurotechnology), publications, career path, awards and contact. Visitors scroll and click panels to read more, like a lab or portfolio site.">
+<meta name="description" content="Junyi Zhao — Postdoctoral Researcher at the University of Oxford. Lithium-metal batteries for eVTOL, electrolyte transport & thermodynamics, autonomous high-throughput electrolyte characterisation, and neurotechnology.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Junyi Zhao — Ions in Motion">
+<meta property="og:description" content="Electrochemistry, chemical engineering and materials science at the University of Oxford.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23c8a165' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23f0efeb'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+<body data-page="home">
+
+<!-- ============ GLOBAL CHROME ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true">
+  <span class="cursor__dot"></span>
+  <span class="cursor__ring"></span>
+  <span class="cursor__label mono" id="cursor-label"></span>
+</div>
+
+<header class="nav" id="nav">
+  <a href="index.html#top" class="nav__logo" aria-label="Junyi Zhao, home">J U N Y I &nbsp; Z H A O</a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html#research">Research</a>
+    <a href="index.html#publications">Publications</a>
+    <a href="index.html#path">Path</a>
+    <a href="index.html#awards">Awards</a>
+    <a href="projects.html">Projects</a>
+  </nav>
+  <div class="nav__right">
+    <a class="pill" href="contact.html">Contact</a>
+    <button class="nav__menu mono" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+<nav class="menu" id="menu" aria-label="Main" hidden>
+  <a href="index.html#research">Research</a>
+  <a href="index.html#publications">Publications</a>
+  <a href="index.html#path">Path</a>
+  <a href="index.html#awards">Awards</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Turn sound on">
+  <span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="snd__hint mono" id="snd-hint">Click anywhere for sound</span>
+</button>
+
+<aside class="rail mono" aria-hidden="true">
+  <div class="rail__ticks" id="rail-ticks"></div>
+  <div class="rail__code"><b id="rail-code">00</b>/06</div>
+</aside>
+
+<main>
+<!-- ============ 00 HERO ============ -->
+<section class="hero" id="top" data-code="00">
+  <!-- Hero line history — the phrase under the title is each clip's data-line (in clip order).
+       To roll back, copy one of these sets into the five data-line attributes below
+       (and the first phrase, in capitals, into #hero-line):
+       v3 (current, Dec 2026): Energy for flight / Energy for orbit / Energy for deep space / Data in minutes / The mind
+       v2: Powering flight / Powering orbit / Powering deep space / Mapped in minutes / Carrying thought
+       v1 (first draft): Energy for flight / Energy for orbit / Energy for deep space / Energy for discovery / Energy for the mind -->
+  <div class="hero__media">
+    <video class="clip is-on" muted playsinline autoplay loop preload="auto" poster="assets/poster/11303.jpg" data-id="11303" data-label="CRUISE_ALT · 11,000 m" data-line="Energy for flight" data-stat="ALT 36,089 FT"></video>
+    <video class="clip" muted playsinline loop preload="none" poster="assets/poster/45033.jpg" data-id="45033" data-label="EARTH · NIGHT_SIDE" data-line="Energy for orbit" data-stat="LEO 408 KM"></video>
+    <video class="clip" muted playsinline loop preload="none" poster="assets/poster/14151.jpg" data-id="14151" data-label="TRANSIT · DEEP_FIELD" data-line="Energy for deep space" data-stat="Δv 11.2 KM/S"></video>
+    <video class="clip" muted playsinline loop preload="none" poster="assets/poster/47783.jpg" data-id="47783" data-label="BENCH · OPERANDO" data-line="Data in minutes" data-stat="λ 532 NM"></video>
+    <video class="clip" muted playsinline loop preload="none" poster="assets/poster/5839.jpg" data-id="5839" data-label="CORTEX · 64_CH" data-line="The mind" data-stat="Na⁺ / K⁺"></video>
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__flash" id="hero-flash" aria-hidden="true"></div>
+
+  <div class="hud" aria-hidden="true">
+    <div class="hud-corner tl mono">CAM_01 / <span id="hud-label">CRUISE_ALT · 11,000 m</span><br><span class="dim">51.7520°N · 1.2577°W</span></div>
+    <div class="hud-corner tr mono"><span data-timecode>00:00:00:00</span><br><span class="rec"><i></i>REC</span></div>
+    <div class="hud-corner br mono"><span class="gold" id="hud-stat">ALT 36,089 FT</span><br><span class="dim">CLIP <b id="hud-clip">1</b>/5</span></div>
+    <div class="track" id="track"><span class="track__lbl mono">TARGET_LOCK</span></div>
+  </div>
+
+  <div class="hero__content">
+    <p class="eyebrow"><i class="dot"></i>Junyi Zhao · Electrochemistry · Oxford</p>
+    <h1 class="hero__title" id="hero-title">Ions in motion</h1>
+    <p class="hero__sub mono"><span id="hero-line">ENERGY FOR FLIGHT</span><span class="caret">_</span></p>
+  </div>
+  <a class="hero__scroll mono" href="index.html#now">SCROLL<i></i></a>
+</section>
+
+<!-- ============ 01 NOW ============ -->
+<section class="now" id="now" data-code="01">
+  <p class="eyebrow"><i class="dot"></i>Currently</p>
+  <div class="now__row">
+    <p class="now__role reveal-text">Postdoctoral Researcher <span class="soft">University of Oxford</span></p>
+    <p class="now__fields mono"><span>Electrochemistry</span><span>Chemical Engineering</span><span>Materials Science</span></p>
+  </div>
+  <div class="now__row">
+    <p class="now__role reveal-text">Project Lead <span class="soft">OxNeurotech</span></p>
+    <p class="now__fields mono"><span>Neurotechnology</span></p>
+  </div>
+</section>
+
+<!-- ============ 02 RESEARCH ============ -->
+<section class="research" id="research" data-code="02">
+  <header class="sec-head">
+    <h2 class="sec-title">Research focus</h2>
+    <p class="sec-hint mono">Select a field to open</p>
+  </header>
+
+  <div class="fields" id="fields">
+    <!-- R.01 -->
+    <article class="field" style="--pos: 47% 50%">
+      <video class="field__video" muted playsinline loop preload="none" poster="assets/poster/nasa-joby.jpg" data-id="nasa-joby"></video>
+      <div class="field__shade" aria-hidden="true"></div>
+      <div class="field__flash" aria-hidden="true"></div>
+      <button class="field__hit" type="button" aria-expanded="false" aria-controls="r1"><span class="sr-only">Open: Lithium-metal batteries for eVTOL</span></button>
+      <span class="field__vert mono" aria-hidden="true">R.01 · Lithium metal · eVTOL</span>
+      <div class="field__inner" id="r1">
+        <div class="field__top mono">
+          <span class="field__idx"><b>R.01</b> / 04</span>
+          <span class="field__tag">Aviation</span>
+          <span class="field__ctrl">
+            <button class="field__nav" type="button" data-step="-1" aria-label="Previous field">←</button>
+            <button class="field__nav" type="button" data-step="1" aria-label="Next field">→</button>
+            <button class="field__close" type="button">Close ×</button>
+          </span>
+        </div>
+        <div class="field__main">
+          <h3 class="field__title">Lithium-metal batteries <span>for eVTOL</span></h3>
+          <span class="field__open mono" aria-hidden="true">Open +</span>
+          <p class="field__lead field__x" style="--i:0">An eVTOL battery has to be light, deliver bursts of power at take-off and landing, and still last. Lithium metal is the lightest anode there is; the electrolyte decides whether it survives.</p>
+          <ol class="field__points field__x" style="--i:1">
+            <li>Electrolytes that give lithium metal high rate capability and long cycle life together</li>
+            <li>Solid-state electrolytes and the solid electrolyte interphase — UK SOLBAT project</li>
+            <li>Alternative electrolytes for lithium–sulfur cells — Faraday Institution LISTAR project</li>
+            <li>Nanoscale 4D-STEM phase maps of the lithium-metal surface layer</li>
+          </ol>
+        </div>
+      </div>
+      <i class="field__bar" aria-hidden="true"></i>
+    </article>
+
+    <!-- R.02 -->
+    <article class="field">
+      <video class="field__video" muted playsinline loop preload="none" poster="assets/poster/105.jpg" data-id="105"></video>
+      <div class="field__shade" aria-hidden="true"></div>
+      <div class="field__flash" aria-hidden="true"></div>
+      <button class="field__hit" type="button" aria-expanded="false" aria-controls="r2"><span class="sr-only">Open: Electrolyte transport and thermodynamics</span></button>
+      <span class="field__vert mono" aria-hidden="true">R.02 · Transport · Thermodynamics</span>
+      <div class="field__inner" id="r2">
+        <div class="field__top mono">
+          <span class="field__idx"><b>R.02</b> / 04</span>
+          <span class="field__tag">Transport</span>
+          <span class="field__ctrl">
+            <button class="field__nav" type="button" data-step="-1" aria-label="Previous field">←</button>
+            <button class="field__nav" type="button" data-step="1" aria-label="Next field">→</button>
+            <button class="field__close" type="button">Close ×</button>
+          </span>
+        </div>
+        <div class="field__main">
+          <h3 class="field__title">Electrolyte transport <span>&amp; thermodynamics</span></h3>
+          <span class="field__open mono" aria-hidden="true">Open +</span>
+          <p class="field__lead field__x" style="--i:0">How fast ions move through a concentrated electrolyte sets how fast a battery can charge. I built Operando Raman Gradient Analysis (ORGA) to watch that motion directly: drive a current, image the concentration gradient, read the properties out of it.</p>
+          <ol class="field__points field__x" style="--i:1">
+            <li>ORGA: diffusivity, transference number and thermodynamic factor from one operando experiment — weeks of work cut to about 20 hours</li>
+            <li>Asymptotic analytical solutions that put the method on a rigorous mathematical footing</li>
+            <li>Concentration-dependent properties extracted directly, without concentration series</li>
+            <li>Measured parameters in Doyle–Fuller–Newman models to screen rate performance of Li‖NMC811 cells</li>
+          </ol>
+        </div>
+      </div>
+      <i class="field__bar" aria-hidden="true"></i>
+    </article>
+
+    <!-- R.03 -->
+    <article class="field">
+      <video class="field__video" muted playsinline loop preload="none" poster="assets/poster/lab.jpg" data-id="lab"></video>
+      <div class="field__shade" aria-hidden="true"></div>
+      <div class="field__flash" aria-hidden="true"></div>
+      <button class="field__hit" type="button" aria-expanded="false" aria-controls="r3"><span class="sr-only">Open: Autonomous high-throughput electrolyte characterisation</span></button>
+      <span class="field__vert mono" aria-hidden="true">R.03 · Autonomous · High-throughput</span>
+      <div class="field__inner" id="r3">
+        <div class="field__top mono">
+          <span class="field__idx"><b>R.03</b> / 04</span>
+          <span class="field__tag">Self-driving lab</span>
+          <span class="field__ctrl">
+            <button class="field__nav" type="button" data-step="-1" aria-label="Previous field">←</button>
+            <button class="field__nav" type="button" data-step="1" aria-label="Next field">→</button>
+            <button class="field__close" type="button">Close ×</button>
+          </span>
+        </div>
+        <div class="field__main">
+          <h3 class="field__title">Autonomous high-throughput <span>electrolyte characterisation</span></h3>
+          <span class="field__open mono" aria-hidden="true">Open +</span>
+          <p class="field__lead field__x" style="--i:0">Fast-ORGA characterises an electrolyte in minutes rather than weeks — fast enough to build the experimental data that electrolyte AI has been missing, and to close the loop between measurement and design.</p>
+          <ol class="field__points field__x" style="--i:1">
+            <li>One run: diffusion coefficients, transference numbers, conductivity, thermodynamic factors, partial molar volumes, solvation structure and interfacial impedance</li>
+            <li>First minute-scale prototype instrument; patent application through Oxford University Innovation</li>
+            <li>Experimental database + machine learning: Coulombic efficiency rises with diffusivity and falls with ionic conductivity</li>
+            <li>Rapid surface re-passivation identified as a key mechanism behind high efficiency</li>
+          </ol>
+        </div>
+      </div>
+      <i class="field__bar" aria-hidden="true"></i>
+    </article>
+
+    <!-- R.04 -->
+    <article class="field">
+      <video class="field__video" muted playsinline loop preload="none" poster="assets/poster/29184317.jpg" data-id="29184317"></video>
+      <div class="field__shade" aria-hidden="true"></div>
+      <div class="field__flash" aria-hidden="true"></div>
+      <button class="field__hit" type="button" aria-expanded="false" aria-controls="r4"><span class="sr-only">Open: Neurotechnology</span></button>
+      <span class="field__vert mono" aria-hidden="true">R.04 · Neurotechnology</span>
+      <div class="field__inner" id="r4">
+        <div class="field__top mono">
+          <span class="field__idx"><b>R.04</b> / 04</span>
+          <span class="field__tag">OxNeurotech</span>
+          <span class="field__ctrl">
+            <button class="field__nav" type="button" data-step="-1" aria-label="Previous field">←</button>
+            <button class="field__nav" type="button" data-step="1" aria-label="Next field">→</button>
+            <button class="field__close" type="button">Close ×</button>
+          </span>
+        </div>
+        <div class="field__main">
+          <h3 class="field__title">Neurotechnology <span>&amp; human augmentation</span></h3>
+          <span class="field__open mono" aria-hidden="true">Open +</span>
+          <p class="field__lead field__x" style="--i:0">Neurons signal with ions too. As Project Lead at OxNeurotech, the University of Oxford’s neurotechnology society, I work on technologies that read from — and could one day extend — the human brain.</p>
+          <ol class="field__points field__x" style="--i:1">
+            <li>Project Lead, OxNeurotech — Oxford University Neurotechnology Society (2026–)</li>
+            <li>Bringing electrode–electrolyte interface science to neural interfaces</li>
+            <li>Exploring neurotechnology for human cognitive augmentation</li>
+          </ol>
+        </div>
+      </div>
+      <i class="field__bar" aria-hidden="true"></i>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 03 PUBLICATIONS ============ -->
+<section class="pubs" id="publications" data-code="03">
+  <header class="sec-head sec-head--flush">
+    <h2 class="sec-title">Publications</h2>
+    <a class="link-mono mono" href="https://orcid.org/0009-0004-1585-0072" target="_blank" rel="noopener" data-scramble-hover>ORCID ↗</a>
+  </header>
+
+  <div class="pgroup">
+    <h3 class="pgroup__h mono">Papers <b>07</b></h3>
+    <ol class="plist">
+      <li class="p">
+        <span class="p__y mono">2026</span>
+        <div class="p__m">
+          <span class="p__t">Liquid electrolytes for potassium-ion batteries</span>
+          <p class="p__a">Ma, X., <b>Zhao, J.</b>, Jagger, B., &amp; Pasta, M.</p>
+          <p class="p__j mono">Joule · Perspective <em>· Under review</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true"></span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2026</span>
+        <div class="p__m">
+          <a class="p__t" href="https://doi.org/10.26434/chemrxiv.15000589/v1" target="_blank" rel="noopener">4D-STEM nanoscale phase mapping of the lithium-metal surface passivation layer</a>
+          <p class="p__a">Xu, Y., Ryu, J., Jagger, B., <b>Zhao, J.</b>, Pasta, M., &amp; Allen, C. S.</p>
+          <p class="p__j mono">ACS Nano · ChemRxiv preprint <em>· Under review</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true">↗</span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2025</span>
+        <div class="p__m">
+          <a class="p__t" href="https://doi.org/10.26434/chemrxiv-2025-rvxkb" target="_blank" rel="noopener">Operando Raman gradient analysis for data-driven electrolyte discovery</a>
+          <p class="p__a"><b>Zhao, J.</b>, Jagger, B., Sun, S., Xu, Y., &amp; Pasta, M.</p>
+          <p class="p__j mono">ChemRxiv <em>· Preprint</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true">↗</span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2025</span>
+        <div class="p__m">
+          <a class="p__t" href="https://doi.org/10.1149/1945-7111/adf39e" target="_blank" rel="noopener">Impact of concentration-dependent transport properties on electrolyte concentration gradients</a>
+          <p class="p__a"><b>Zhao, J.</b>, Zheng, Z., Huang, Y., He, M., Chapman, J., &amp; Pasta, M.</p>
+          <p class="p__j mono">Journal of The Electrochemical Society · 172, 080507 <em>· Mathematical Highlights</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true">↗</span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2024</span>
+        <div class="p__m">
+          <span class="p__t">Fundamental investigations of ionic transport and thermodynamic properties in potassium-ion electrolytes</span>
+          <p class="p__a">Jagger, B., Dhir, S., <b>Zhao, J.</b>, &amp; Pasta, M.</p>
+          <p class="p__j mono">ECS Meeting Abstracts · MA2024-02, 246 · PRiME 2024 <em>· Conference abstract</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true"></span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2024</span>
+        <div class="p__m">
+          <a class="p__t" href="https://doi.org/10.1021/acsenergylett.4c00661" target="_blank" rel="noopener">Transport and thermodynamic properties of KFSI in TEP by operando Raman gradient analysis</a>
+          <p class="p__a"><b>Zhao, J.</b>, Jagger, B., Olbrich, L. F., Ihli, J., Dhir, S., Zyskin, M., Ma, X., &amp; Pasta, M.</p>
+          <p class="p__j mono">ACS Energy Letters · 9, 1537–1544</p>
+        </div>
+        <span class="p__go" aria-hidden="true">↗</span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2024</span>
+        <div class="p__m">
+          <a class="p__t" href="https://doi.org/10.1038/s41467-024-51537-w" target="_blank" rel="noopener">Characterisation and modelling of potassium-ion batteries</a>
+          <p class="p__a">Dhir, S., Cattermull, J., Jagger, B., Schart, M., Olbrich, L. F., Chen, Y., <b>Zhao, J.</b>, Sada, K., Goodwin, A., &amp; Pasta, M.</p>
+          <p class="p__j mono">Nature Communications · 15, 7580</p>
+        </div>
+        <span class="p__go" aria-hidden="true">↗</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pgroup">
+    <h3 class="pgroup__h mono">Patents <b>01</b></h3>
+    <ol class="plist">
+      <li class="p">
+        <span class="p__y mono">2026</span>
+        <div class="p__m">
+          <span class="p__t">Rapid, comprehensive electrolyte characterisation technique &amp; prototype</span>
+          <p class="p__j mono">Invention patent · Oxford University Innovation <em>· Application in progress</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true"></span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pgroup">
+    <h3 class="pgroup__h mono">Conferences &amp; presentations <b>05</b></h3>
+    <ol class="plist">
+      <li class="p">
+        <span class="p__y mono">2025</span>
+        <div class="p__m">
+          <span class="p__t">76th Annual Meeting of the International Society of Electrochemistry (ISE)</span>
+          <p class="p__j mono">Mainz, Germany <em>· Oral presentation</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true"></span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2024</span>
+        <div class="p__m">
+          <span class="p__t">ELECTROCHEM 2024 · Royal Society of Chemistry</span>
+          <p class="p__j mono">Manchester, UK <em>· Poster presentation</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true"></span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2024</span>
+        <div class="p__m">
+          <span class="p__t">PRiME 2024 · The Electrochemical Society (ECS)</span>
+          <p class="p__j mono">Honolulu, HI, USA <em>· Oral presentation, delivered by a co-author</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true"></span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2023</span>
+        <div class="p__m">
+          <span class="p__t">1st Annual Advanced Battery Materials · Royal Society of Chemistry</span>
+          <p class="p__j mono">London, UK <em>· Poster presentation</em></p>
+        </div>
+        <span class="p__go" aria-hidden="true"></span>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2023</span>
+        <div class="p__m">
+          <span class="p__t">Oxford Battery Modelling Conference 2023 · Department of Engineering Science</span>
+          <p class="p__j mono">Oxford, UK</p>
+        </div>
+        <span class="p__go" aria-hidden="true"></span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 04 PATH ============ -->
+<section class="pubs path" id="path" data-code="04">
+  <header class="sec-head sec-head--flush">
+    <h2 class="sec-title">Path</h2>
+    <a class="link-mono mono" href="assets/CV_Junyi_Zhao.pdf" target="_blank" rel="noopener" data-scramble-hover>Full CV · PDF ↗</a>
+  </header>
+
+  <div class="pgroup">
+    <h3 class="pgroup__h mono">Education <b>02</b></h3>
+    <ol class="plist">
+      <li class="p">
+        <span class="p__y mono">2023 – 2026</span>
+        <div class="p__m">
+          <span class="p__t">DPhil (PhD) <span class="soft">· University of Oxford</span></span>
+          <p class="p__a">Direct PhD in Electrochemistry &amp; Materials Science, supervised by Prof. Mauro Pasta. Electrolyte transport and thermodynamics, characterisation technique development, and electrolyte engineering for lithium-metal batteries.</p>
+          <p class="p__j mono">2023/01 – 2026/06 · Oxford, UK</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2018 – 2022</span>
+        <div class="p__m">
+          <span class="p__t">Dual BSc (Hons) <span class="soft">· The University of Edinburgh</span></span>
+          <p class="p__a">Chemistry &amp; Chemical Engineering. Research on femtosecond-laser ultrafast magnetic data read/write.</p>
+          <p class="p__j mono">2018/09 – 2022/06 · Edinburgh, UK <em>· First Class, top 5%</em></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pgroup">
+    <h3 class="pgroup__h mono">Research <b>04</b></h3>
+    <ol class="plist">
+      <li class="p is-now">
+        <span class="p__y mono">2026 – Now</span>
+        <div class="p__m">
+          <span class="p__t">Postdoctoral Researcher <span class="soft">· University of Oxford</span></span>
+          <p class="p__a">UK SOLBAT project — solid-state battery electrolytes and the solid electrolyte interphase.</p>
+          <p class="p__j mono">2026/06 – Present · Oxford, UK</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2025 – 2026</span>
+        <div class="p__m">
+          <span class="p__t">Doctoral Researcher <span class="soft">· The Faraday Institution</span></span>
+          <p class="p__a">UK LISTAR project — alternative electrolyte strategies for lithium–sulfur batteries.</p>
+          <p class="p__j mono">2025/01 – 2026/06 · UK</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2021</span>
+        <div class="p__m">
+          <span class="p__t">Research Assistant <span class="soft">· Dalian University of Technology</span></span>
+          <p class="p__a">Materials purification and process improvement for industrial-scale high-purity MgF₂ extraction.</p>
+          <p class="p__j mono">2021/07 – 2021/10 · Dalian, China</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2018</span>
+        <div class="p__m">
+          <span class="p__t">Visiting Student Researcher <span class="soft">· Waseda University</span></span>
+          <p class="p__a">Sino-Japan university research exchange programme.</p>
+          <p class="p__j mono">2018/11 – 2018/12 · Tokyo, Japan</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pgroup">
+    <h3 class="pgroup__h mono">Industry <b>01</b></h3>
+    <ol class="plist">
+      <li class="p">
+        <span class="p__y mono">2018</span>
+        <div class="p__m">
+          <span class="p__t">R&amp;D Assistant <span class="soft">· Xi’an Hua’ang Aerospace Technology Co., Ltd.</span></span>
+          <p class="p__a">R&amp;D projects on aerospace laser gyroscopes.</p>
+          <p class="p__j mono">2018/08 – 2018/09 · Xi’an, China</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="pgroup">
+    <h3 class="pgroup__h mono">Teaching &amp; service <b>05</b></h3>
+    <ol class="plist">
+      <li class="p is-now">
+        <span class="p__y mono">2026 – Now</span>
+        <div class="p__m">
+          <span class="p__t">Project Lead <span class="soft">· OxNeurotech</span></span>
+          <p class="p__j mono">Oxford University Neurotechnology Society</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2025 – Now</span>
+        <div class="p__m">
+          <span class="p__t">Executive Committee Member <span class="soft">· CSSA Oxford</span></span>
+          <p class="p__j mono">Chinese Students and Scholars Association, University of Oxford</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2023 – Now</span>
+        <div class="p__m">
+          <span class="p__t">Peer reviewer</span>
+          <p class="p__j mono">JACS · Joule · Journal of The Electrochemical Society</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">2023 – 2026</span>
+        <div class="p__m">
+          <span class="p__t">Graduate student mentor <span class="soft">· University of Oxford</span></span>
+          <p class="p__a">Conceived and supervised 6 MSc/BSc research projects; trained 11 DPhil and master’s students and interns.</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">—</span>
+        <div class="p__m">
+          <span class="p__t">Tutor, Energy Materials <span class="soft">· Department of Materials</span></span>
+          <p class="p__a">Tutorials for the undergraduate Energy Materials options course.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 05 AWARDS ============ -->
+<section class="pubs awards" id="awards" data-code="05">
+  <header class="sec-head sec-head--flush">
+    <h2 class="sec-title">Awards</h2>
+  </header>
+
+  <div class="pgroup">
+    <h3 class="pgroup__h mono">Awards &amp; funding <b>05</b></h3>
+    <ol class="plist">
+      <li class="p">
+        <span class="p__y mono">Award</span>
+        <div class="p__m">
+          <span class="p__t">Award for Outstanding Overseas Study Elite</span>
+          <p class="p__j mono">China Scholarship Council (CSC)</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">Funding</span>
+        <div class="p__m">
+          <span class="p__t">St Cross College Scholarship</span>
+          <p class="p__j mono">University of Oxford</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">Funding</span>
+        <div class="p__m">
+          <span class="p__t">Dual BSc Degree Programme Scholarship</span>
+          <p class="p__j mono">The University of Edinburgh</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">Prize</span>
+        <div class="p__m">
+          <span class="p__t">Hetherington Prize <span class="soft">· Finalist</span></span>
+          <p class="p__j mono">Department of Materials, University of Oxford</p>
+        </div>
+      </li>
+      <li class="p">
+        <span class="p__y mono">Honour</span>
+        <div class="p__m">
+          <span class="p__t">6th Shanghai Talent Innovation &amp; Entrepreneurship Competition</span>
+          <p class="p__j mono">Certificate of Honour</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 06 CONTACT (end of page) ============ -->
+<section class="cpage cpage--end" id="contact" data-code="06">
+  <video class="bgvid" muted playsinline loop preload="none" poster="assets/poster/45033.jpg" data-id="45033"></video>
+  <div class="cpage__shade" aria-hidden="true"></div>
+  <div class="hud-corner tl mono" aria-hidden="true">CAM_02 / UPLINK<br><span class="dim">51.7520°N · 1.2577°W</span></div>
+  <div class="hud-corner tr mono" aria-hidden="true"><span data-timecode>00:00:00:00</span><br><span class="rec"><i></i>REC</span></div>
+
+  <div class="cpage__in">
+    <p class="eyebrow"><i class="dot"></i>Contact</p>
+    <h2 class="contact__title reveal-text">Let’s build what flies next.</h2>
+    <a class="contact__mail" href="mailto:junyi.zhao@materials.ox.ac.uk" data-cursor="Write">junyi.zhao@materials.ox.ac.uk</a>
+    <div class="contact__links">
+      <a class="pill" href="assets/CV_Junyi_Zhao.pdf" target="_blank" rel="noopener">Download CV · PDF ↓</a>
+      <a class="pill pill--ghost" href="https://orcid.org/0009-0004-1585-0072" target="_blank" rel="noopener">ORCID ↗</a>
+    </div>
+    <p class="contact__addr mono">Department of Materials · University of Oxford · South Parks Road · Oxford OX1 3QU · United Kingdom</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot mono">
+  <a class="foot__cv" href="assets/CV_Junyi_Zhao.pdf" target="_blank" rel="noopener" data-scramble-hover>CV · PDF ↗</a>
+  <span>© 2026 Junyi Zhao</span>
+  <span>Oxford <b id="clock">--:--:--</b></span>
+  <span class="dim">Footage · Mixkit · Pexels · NASA &nbsp;/&nbsp; Sound · synthesised live</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
