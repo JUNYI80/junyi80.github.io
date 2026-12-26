@@ -20,7 +20,7 @@ python -m http.server 5178 --directory junyi-homepage
 
 ## Editing
 
-- **Hero lines** — each `<video class="clip">` in the hero has `data-id` (file name in `assets/video/`), `data-label` (HUD text), `data-line` (the phrase under the title) and `data-stat`. Reorder or reword there; also put the first phrase, in capitals, into `#hero-line`. Cuts happen every 3.6 s.
+- **Hero lines** — each `<video class="clip">` in the hero has `data-id` (file name in `assets/video/`), `data-line` (the phrase under the title) and `data-stat` (small text, bottom right). Reorder or reword there; also put the first phrase, in capitals, into `#hero-line`. Cuts happen every 3.6 s.
 - **Publications / Path / Awards** — all three use the same row format (`.pgroup` → `.plist` → `li.p`). Copy a `<li>` to add an entry and update the count in the group heading's `<b>`. In author lists, wrap your own name in `<b>`. Status tags (Preprint, Under review …) go in `<em>` inside `.p__j`.
 - **Research panels** — each `<article class="field">` in `#fields`: the video (`data-id`), title, lead paragraph (`.field__lead`) and points (`.field__points`). `style="--pos: x% y%"` moves the video framing inside a narrow panel.
 - **Projects** — plain list in `projects.html`; copy a `<li>` to add one.

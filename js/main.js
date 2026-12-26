@@ -197,17 +197,7 @@
   });
   [mqPortrait, mqPhone].forEach(mq => { if (mq.addEventListener) mq.addEventListener('change', reSource); });
 
-  /* ---------- timecode + clock ---------- */
-  const tcEls = $$('[data-timecode]');
-  if (tcEls.length) {
-    const t0 = performance.now();
-    setInterval(() => {
-      const ms = performance.now() - t0, f = Math.floor(ms / 40) % 25;
-      const s = Math.floor(ms / 1000), pad = n => String(n).padStart(2, '0');
-      const txt = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f)}`;
-      tcEls.forEach(e => { e.textContent = txt; });
-    }, 40);
-  }
+  /* ---------- clock ---------- */
   const clock = $('#clock');
   if (clock) {
     const tickClock = () => {
@@ -379,7 +369,7 @@
 
     const heroTitle = $('#hero-title');
     const titleWords = splitWords(heroTitle);
-    const hudLabel = $('#hud-label'), heroLine = $('#hero-line'), hudStat = $('#hud-stat'), hudClip = $('#hud-clip');
+    const heroLine = $('#hero-line'), hudStat = $('#hud-stat'), hudClip = $('#hud-clip');
     const track = $('#track'), flash = $('#hero-flash');
     let ci = 0, montageTimer = null, heroVisible = true;
 
@@ -410,8 +400,7 @@
       setTimeout(() => prev.pause(), 80);
       if (hasGSAP) G.fromTo(flash, { opacity: 0.5 }, { opacity: 0, duration: 0.35, ease: 'power2.out' });
       sfx.thunk(0.6); sfx.glitch();
-      scramble(hudLabel, c.dataset.label);
-      scramble(heroLine, c.dataset.line.toUpperCase(), { duration: 560, sound: false });
+      scramble(heroLine, c.dataset.line.toUpperCase(), { duration: 560 });
       scramble(hudStat, c.dataset.stat, { duration: 420, sound: false });
       hudClip.textContent = ci + 1;
       moveTrack();
@@ -449,7 +438,7 @@
         .to(titleWords, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.3, ease: 'expo.out', stagger: 0.12 }, 0.3)
         .to('.hero__sub', { opacity: 1, duration: 0.8 }, 0.9)
         .to('.hero__scroll', { opacity: 1, duration: 0.8 }, 1.3)
-        .add(() => { scramble(hudLabel, clips[0].dataset.label, { sound: false }); startMontage(); }, 0.6);
+        .add(startMontage, 0.6);
     };
   }
 

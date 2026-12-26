@@ -75,12 +75,7 @@ img, video, canvas, svg { display: block; }
 
 /* ---------- HUD bits ---------- */
 .hud-corner { position: absolute; z-index: 3; color: var(--ink-2); font-size: 10px; }
-.hud-corner.tl { top: 86px; left: var(--gutter); }
-.hud-corner.tr { top: 86px; right: var(--gutter); text-align: right; }
-.hud-corner.bl { bottom: 30px; left: var(--gutter); }
 .hud-corner.br { bottom: 30px; right: var(--gutter); text-align: right; }
-.rec { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
-.rec i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); animation: blink 1.2s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* ---------- nav ---------- */
@@ -381,7 +376,6 @@ html.no-js .field__hit, html.no-js .snd { display: none; }
   .nav__menu { display: inline-block; }
   .nav__logo { font-size: 11px; letter-spacing: .22em; }
   .rail { display: none; }
-  .hud-corner.tl, .hud-corner.tr { top: 72px; }
   .now { padding: 13vh var(--gutter) 4vh; }
   .now__row { grid-template-columns: 1fr; }
   .now__fields { justify-content: flex-start; }
@@ -417,7 +411,7 @@ html.no-js .field__hit, html.no-js .snd { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain, .clip.is-on, .clip.is-on + .vloop, .hero__scroll i, .rec i, .caret, .snd__bars i, .snd__hint { animation: none !important; }
+  .grain, .clip.is-on, .clip.is-on + .vloop, .hero__scroll i, .caret, .snd__bars i, .snd__hint { animation: none !important; }
   .field, .field__video, .field__inner { transition: none !important; }
   .field.is-active .field__x { animation: none; }
   .reveal-text .w { opacity: 1 !important; }
